@@ -94,9 +94,9 @@ window.PORTFOLIO = {
       models: ["opus 5.5", "sonnet 5", "deepseek v4 flash", "Qwen35 2b OBLITERATED"],             // ex. ["Nom du modèle — usage"]
       projects: ["infoduo - duolingo mais pour la tech", "knowledge os - obsidian mais optimiser pour l'ia", "random agent - agent ia baser sur deepseek harness", "arc browser - un navigateur web 100% personalisable baser sur chromium",],
       tools: ["Claude desktop", "terminal agent hermes", "code oss", "brave browser", "photocraft", "canva",],
-      experiments: ["test du models chatgpt-oss-120B sur une Radeon RX 9060 XT 16Go avec AIRLLM", "test d'un model 1B sur un raspberry pi 4 2Go",],
-      ideas: ["cree un model ia from scratch et le mettre dans une cle style cyberpunk", "cree un serveur ia accessible a distance via api"],
-      demos: [{ label: "Parler à l'assistant IA", url: "pages/ia.html" }]               // ex. [{ label: "Démo", url: "https://..." }]
+      experiments: ["test du models chatgpt-oss-120B sur une Radeon RX 9060 XT 16Go", "test d'un model 1B sur un raspberry pi 4 2Go",],
+      ideas: ["cree un model ia from scratch et le mettre dans une cle style cyberpunk",],
+      demos: [{ label: "Parler à l'assistant IA", url: "/random-agent" }]   // ex. [{ label: "Démo", url: "https://..." }]
     }
   },
 
@@ -124,8 +124,8 @@ window.PORTFOLIO = {
       context: "Infrastructure chez moi pour apprendre plusieurs logiciel et systeme de fonctionnement de chaque appareil",
       objectives: ["Héberger mes propres services", "ne plus dependre d'abonnement", "Superviser les machines"],
       features: ["Infrastructure informatique", "Raspberry Pi", "Conteneurs Docker", "Services réseau", "Monitoring", "Administration service"],
-      challenges: ["1. Gerer les ip local", "2. Faire comuniquer toute les machines entre elles", "3. Securiser les appareils", "4. ne pas ouvrir de port sur internet a l'aveugle", "5. verifier l'etat des machine en tout temps"], 
-      solutions: ["1. grace a une box internet jai cree un sous reseau ou jai pu attribuer une ip a chaque machine moi meme", "2. grace a SSH mes machine et des cle api", "3. j'ai mis des cle ssh sur mes machines pour faciliter l'acces au machines et des mot de passe a 25 caractere pour les connexion reseau ", "4. j'ai cree un reseau tailscale pour eviter d'ouvrir mes ports sur internet", "5. mise en place d'un service de verifications des machines uptime kuma"], 
+      challenges: ["Gerer les ip local", "Faire comuniquer toute les machines entre elles", "Securiser les appareils", "ne pas ouvrir de port sur internet a l'aveugle", "verifier l'etat des machine en tout temps"], 
+      solutions: ["grace a une box internet jai cree un sous reseau ou jai pu attribuer une ip a chaque machine moi meme", "grace a SSH mes machine et des cle api", "j'ai mis des cle ssh sur mes machines pour faciliter l'acces au machines et des mot de passe a 25 caractere pour les connexion reseau ", "j'ai cree un reseau tailscale pour eviter d'ouvrir mes ports sur internet", "mise en place d'un service de verifications des machines uptime kuma"], 
       improvements: ["ajout d'un meilleur gpu pour le serveur ia", "ajout d'un meilleur pc principal"]
     },
     {
@@ -144,24 +144,26 @@ window.PORTFOLIO = {
     {
       id: "homelab-control-center", title: "Homelab Control Center", icon: "dashboard",
       categories: ["dev", "linux"],
-      description: "Interface de gestion du homelab : dashboard, monitoring et gestion des services.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      image: "", images: [], github: "", demo: "",
+      description: "Interface de gestion du homelab : dashboard, monitoring et gestion des services avec grafama.",
+      tech: ["Grafana", "Docker", "Tailscale"],
+      image: "asset/img/grafama.png", images: [], github: "", demo: "",
       context: "Centraliser la gestion du homelab dans une seule interface.",
       objectives: ["Visualiser l'état des machines", "Gérer les services depuis un tableau de bord"],
       features: ["Interface de gestion", "Dashboard", "Monitoring", "Gestion des services"],
-      challenges: [], solutions: [], improvements: []
+      challenges: ["1. Rassembler les infos du homelab dans une seule interface", "2. Consulter le homelab à distance sans l'ouvrir à Internet", "3. Suivre l'état des machines et des services en continu"], solutions: ["1. Dashboard qui interroge les services et affiche leur état", "2. Accès via Tailscale, réseau local uniquement", "3. Monitoring Grafana alimenté par Docker"], improvements: ["Ajouter les services restants au tableau de bord", "Envoyer des alertes quand un service tombe", "Piloter les services depuis l'interface"]
     },
     {
       id: "raspberry-pi", title: "Projets Raspberry Pi", icon: "circuit",
       categories: ["electronique", "linux"],
       description: "Serveurs, applications et automatisation sur Raspberry Pi.",
       tech: ["Raspberry Pi", "Linux", "Python"],
-      image: "", images: [], github: "", demo: "",
+      image: "asset/img/raspberry-pi.png", images: [], github: "", demo: "",
       context: "Utilisation du Raspberry Pi comme plateforme d'expérimentation.",
       objectives: ["Héberger des serveurs légers", "Automatiser des tâches"],
       features: ["Serveurs", "Applications", "Automatisation"],
-      challenges: [], solutions: [], improvements: []
+      challenges: ["Faire tourner des services 24/7 avec seulement 2 Go de RAM", "Séparer les rôles pour qu'une panne n'emporte pas tout le homelab", "Accéder aux machines à distance sans ouvrir de port"], 
+      solutions: ["Services légers en Docker, un Raspberry Pi par rôle", "le monitoring est deplacer sur les raspberry pi distinct du serveur principal", "Accès distant via Tailscale, sans port ouvert sur Internet"], 
+      improvements: ["Passer aux Raspberry Pi 5 pour plus de RAM et de CPU"]
     },
     {
       id: "esp32", title: "Projets ESP32", icon: "radio",
@@ -172,7 +174,7 @@ window.PORTFOLIO = {
       context: "Projets d'électronique embarquée autour du microcontrôleur ESP32.",
       objectives: ["Lire et exploiter des capteurs", "Créer des objets connectés"],
       features: ["Électronique", "Capteurs", "IoT", "Automatisation", "Applications"],
-      challenges: [], solutions: [], improvements: []
+      challenges: ["1. Lire et fiabiliser les données des capteurs", "2. Garder une connexion Wi-Fi stable", "3. Alimenter les montages en continu"], solutions: ["1. Programmation de la carte avec l'écosystème Arduino", "2. Bibliothèques dédiées par capteur et reconnexion Wi-Fi automatique", "3. Alimentation par câble plutôt que par piles"], improvements: ["Ajouter une remontée des mesures vers le homelab", "Créer une interface pour consulter les données", "Imprimer en 3D un boîtier pour chaque montage"]
     }
   ],
 

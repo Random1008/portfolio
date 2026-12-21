@@ -32,10 +32,11 @@
   const { esc, icon, corners, has } = PF;
   const P = D.profile || {};
 
-  const NAV = [
-    ["accueil", "Accueil"], ["apropos", "À propos"], ["competences", "Compétences"],
-    ["projets", "Projets"], ["parcours", "Parcours"], ["contact", "Contact"]
-  ];
+  /* Seules les entrées ayant une page dédiée figurent dans la barre. */
+  const NAV = [["accueil", "Accueil"], ["projets", "Projets"], ["contact", "Contact"]];
+  /* Pages dédiées : le menu mène à la page, pas à la section de l'accueil. */
+  const NAV_PAGES = { accueil: "index.html", projets: "pages/projets.html", contact: "pages/contact.html" };
+  const navHref = (id) => (NAV_PAGES[id] ? PF.asset(NAV_PAGES[id]) : PF.homeHref(id));
   const brand = () => {
     const mark = has(P.initials) ? esc(P.initials) : "&lt;/&gt;";
     return `<span class="brand-mark blueprint">${corners}${mark}</span><span class="brand-text">${has(P.name) ? esc(P.name) : "Portfolio"}</span>`;
@@ -52,7 +53,7 @@
       <nav class="nav container" aria-label="Navigation principale">
         <a class="nav-brand" href="${PF.homeHref("accueil")}" aria-label="Accueil">${brand()}</a>
         <div class="nav-links" id="nav-links">
-          ${NAV.map(([id, label]) => `<a href="${PF.homeHref(id)}" data-nav="${id}">${label}</a>`).join("")}
+          ${NAV.map(([id, label]) => `<a href="${navHref(id)}" data-nav="${id}">${label}</a>`).join("")}
         </div>
         <div class="nav-actions">
           <button class="btn btn-secondary btn-icon" type="button" data-theme-toggle aria-label="Basculer le thème"></button>
