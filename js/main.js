@@ -173,7 +173,7 @@
   const L = AI.lab || {};
   PF.mount("[data-ai-intro]", has(L.intro) ? `<p>${esc(L.intro)}</p>` : `<p class="text-muted">Présentation de mes expérimentations avec l'IA.</p>${PF.todo("ai.lab.intro dans js/data.js")}`);
   const demoList = (demos) => has(demos)
-    ? `<ul class="check-list">${demos.map((d) => `<li>${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a>` : esc(d.label)}</li>`).join("")}</ul>`
+    ? `<ul class="check-list">${demos.map((d) => `<li>${d.url ? `<a href="${esc(PF.asset(d.url))}"${/^https?:/.test(d.url) ? ' target="_blank" rel="noopener"' : ""}>${esc(d.label)}</a>` : esc(d.label)}</li>`).join("")}</ul>`
     : PF.todo();
   PF.mount("[data-ai-lab]", [
     ["Modèles utilisés", "message", PF.list(L.models)], ["Projets IA", "folder", PF.list(L.projects)],
@@ -218,6 +218,7 @@
             <ul class="footer-links">
               <li><a href="${BASE}pages/projets.html">Tous les projets</a></li>
               <li><a href="${BASE}pages/homelab.html">Homelab</a></li>
+              ${(D.ai && D.ai.lab && D.ai.lab.demos || []).map((d) => d.url ? `<li><a href="${esc(PF.asset(d.url))}">${esc(d.label)}</a></li>` : "").join("")}
               <li><a href="${BASE}pages/contact.html">Contact</a></li>
               ${gh ? `<li><a href="${esc(gh.url)}" target="_blank" rel="noopener">GitHub</a></li>` : ""}
             </ul>

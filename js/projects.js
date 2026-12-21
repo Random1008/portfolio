@@ -16,7 +16,7 @@
 
   const extLinks = (p, cls = "btn-ghost") => [
     has(p.github) ? `<a class="btn ${cls}" href="${esc(p.github)}" target="_blank" rel="noopener">${icon("github", 16)}GitHub</a>` : "",
-    has(p.demo) ? `<a class="btn ${cls}" href="${esc(p.demo)}" target="_blank" rel="noopener">${icon("external", 16)}Démonstration</a>` : ""
+    has(p.demo) ? `<a class="btn ${cls}" href="${esc(PF.asset(p.demo))}" target="_blank" rel="noopener">${icon("external", 16)}Démonstration</a>` : ""
   ].join("");
 
   const card = (p, i) => `

@@ -96,7 +96,7 @@ window.PORTFOLIO = {
       tools: ["Claude desktop", "terminal agent hermes", "code oss", "brave browser", "photocraft", "canva",],
       experiments: ["test du models chatgpt-oss-120B sur une Radeon RX 9060 XT 16Go", "test d'un model 1B sur un raspberry pi 4 2Go",],
       ideas: ["cree un model ia from scratch et le mettre dans une cle style cyberpunk",],
-      demos: []               // ex. [{ label: "Démo", url: "https://..." }]
+      demos: [{ label: "Parler à l'assistant IA", url: "pages/ia.html" }]   // ex. [{ label: "Démo", url: "https://..." }]
     }
   },
 
@@ -133,7 +133,7 @@ window.PORTFOLIO = {
       categories: ["ia", "dev"],
       description: "Assistant basé sur une ia autoheberger et des modèles de langage pour automatiser des tâches.",
       tech: ["Qwen3.5-2B", "Python", "LLM", "Agents IA"],
-      image: "/home/random/Documents/pro/portfolio/asset/img/lama-ui.png", images: [], github: "", demo: "",
+      image: "asset/img/lama-ui.png", images: [], github: "", demo: "pages/ia.html",
       context: "Projet d'expérimentation autour des agents intelligents et des modèles de langage.",
       objectives: ["Automatiser des tâches du quotidien", "Expérimenter les agents IA"],
       features: ["Agents intelligents", "Automatisation", "Modèles de langage"],
