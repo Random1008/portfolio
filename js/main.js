@@ -142,8 +142,9 @@
   const max = D.skillLevelMax || 5;
   const level = (lv) => {
     const n = Number.isInteger(lv) ? Math.max(0, Math.min(max, lv)) : null;
-    const bars = Array.from({ length: max }, (_, i) => `<span class="${n !== null && i < n ? "on" : ""}"></span>`).join("");
-    const label = n === null ? "Niveau : à définir" : `Niveau : ${n}/${max}`;
+    if (n === null) return "";
+    const bars = Array.from({ length: max }, (_, i) => `<span class="${i < n ? "on" : ""}"></span>`).join("");
+    const label = `Niveau : ${n}/${max}`;
     return `<div class="level"><div class="level-bar" style="--max:${max}" role="img" aria-label="${label}">${bars}</div><span class="level-label">${label}</span></div>`;
   };
   PF.mount("[data-skills]", (D.skills || []).map((g) => `
