@@ -94,9 +94,9 @@ window.PORTFOLIO = {
       models: ["opus 5.5", "sonnet 5", "deepseek v4 flash", "Qwen35 2b OBLITERATED"],             // ex. ["Nom du modèle — usage"]
       projects: ["infoduo - duolingo mais pour la tech", "knowledge os - obsidian mais optimiser pour l'ia", "random agent - agent ia baser sur deepseek harness", "arc browser - un navigateur web 100% personalisable baser sur chromium",],
       tools: ["Claude desktop", "terminal agent hermes", "code oss", "brave browser", "photocraft", "canva",],
-      experiments: ["test du models chatgpt-oss-120B sur une Radeon RX 9060 XT 16Go", "test d'un model 1B sur un raspberry pi 4 2Go",],
-      ideas: ["cree un model ia from scratch et le mettre dans une cle style cyberpunk",],
-      demos: []               // ex. [{ label: "Démo", url: "https://..." }]
+      experiments: ["test du models chatgpt-oss-120B sur une Radeon RX 9060 XT 16Go avec AIRLLM", "test d'un model 1B sur un raspberry pi 4 2Go",],
+      ideas: ["cree un model ia from scratch et le mettre dans une cle style cyberpunk", "cree un serveur ia accessible a distance via api"],
+      demos: [{ label: "Parler à l'assistant IA", url: "pages/ia.html" }]               // ex. [{ label: "Démo", url: "https://..." }]
     }
   },
 
@@ -132,12 +132,14 @@ window.PORTFOLIO = {
       id: "assistant-ia", title: "Assistant IA personnel", icon: "bot",
       categories: ["ia", "dev"],
       description: "Assistant basé sur une ia autoheberger et des modèles de langage pour automatiser des tâches.",
-      tech: ["Qwen3.5-2B", "Python", "LLM", "Agents IA"],
-      image: "/home/random/Documents/pro/portfolio/asset/img/lama-ui.png", images: [], github: "", demo: "",
+      tech: ["Deepseek Flash", "Python", "LLM", "Agents IA"],
+      image: "asset/img/random-agent-logo.jpg", images: [], github: "", demo: "pages/ia.html",
       context: "Projet d'expérimentation autour des agents intelligents et des modèles de langage.",
       objectives: ["Automatiser des tâches du quotidien", "Expérimenter les agents IA"],
-      features: ["Agents intelligents", "Automatisation", "Modèles de langage"],
-      challenges: [], solutions: [], improvements: []
+      features: ["Agents intelligents", "Automatisation", "Modèles de langage", "scrapping et chasse d'info", "securité du reseau",],
+      challenges: ["trouver le bon harnet agentic", "trouver les outils et 'skills' adapté", "ajouter une memoire permanente"], 
+      solutions: ["J'ai choisi d'utiliser hermes agent", "j'ai trouver le mcp composio qui en regroupe plusieurs et plusieurs api et skills personaliser", "J'ai cree l'application knowledge os pour les note a la main et est ajouter mindcorpus pour avoir une base vectoriel solide"], 
+      improvements: ["Utiliser un LLM local a heberger sur une machine au lieux de dependre d'un abonnement et de token payant", "Acheter un mini pc Strix Halo pour heberger le LLM"]
     },
     {
       id: "homelab-control-center", title: "Homelab Control Center", icon: "dashboard",
